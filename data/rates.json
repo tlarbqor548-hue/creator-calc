@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "site": "셀러 원장 · SELLER LEDGER",
+    "version": "1.0.0",
+    "asOf": "2026-12-23",
+    "lastChecked": "2026-12-23",
+    "locale": "ko-KR"
+  },
+  "kmong": {
+    "provider": "크몽",
+    "effectiveFrom": "2024-07-01",
+    "noticeDate": "2024-08-20",
+    "policyNote": "2024년 7월 1일 개편 요율 · 카테고리·엔터프라이즈 계약에 따라 요율이 다를 수 있습니다.",
+    "lastChecked": "2026-12-23",
+    "sourceLabel": "크몽 전문가센터 — 판매 수수료 정책",
+    "sourceUrl": "https://kmong.com/support/expert-center/posts/751",
+    "serviceFeeBrackets": [
+      { "id": 1, "min": 1, "max": 700000, "rate": 0.164, "label": "1구간" },
+      { "id": 2, "min": 700001, "max": 2000000, "rate": 0.094, "label": "2구간" },
+      { "id": 3, "min": 2000001, "max": null, "rate": 0.044, "label": "3구간" }
+    ],
+    "paymentNetworkRate": 0.033,
+    "vatRate": 0.1,
+    "vatBase": "serviceFee + networkFee",
+    "rounding": "원 단위 반올림 (표시용)"
+  },
+  "gumroad": {
+    "provider": "Gumroad",
+    "lastChecked": "2026-12-23",
+    "sourceLabel": "Gumroad Help — Gumroad's fees",
+    "sourceUrl": "https://gumroad.com/help/article/66-gumroads-fees",
+    "direct": {
+      "platformRate": 0.1,
+      "platformFixedUsd": 0.5,
+      "cardRate": 0.029,
+      "cardFixedUsd": 0.3
+    },
+    "discover": {
+      "flatRate": 0.3
+    },
+    "highVolume": {
+      "thresholdUsdPerMonth": 20000,
+      "directPlatformRate": 0.05,
+      "directPlatformFixedUsd": 0.5,
+      "note": "해당 월 유료 판매가 $20,000에 도달하면 그 이후의 새 Direct 판매에 5% + $0.50이 자동 적용됩니다. Discover 30%는 그대로입니다."
+    },
+    "rounding": "달러 센트 단위 반올림 (표시용)"
+  },
+  "fx": {
+    "usdKrw": 1337.6,
+    "asOf": "2026-12-23",
+    "sourceLabel": "한국수출입은행 매매기준율 (2026-12-23)",
+    "note": "참고치입니다. 직접 수정할 수 있으며 실제 환전·정산 환율과 다를 수 있습니다."
+  }
+}

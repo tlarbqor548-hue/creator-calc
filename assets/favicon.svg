@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="셀러 원장">
+  <rect width="64" height="64" rx="5" fill="#1B4332"/>
+  <path d="M15 20h34M15 30h34M15 40h34M15 50h22" stroke="#F7F5F0" stroke-width="3.5" stroke-linecap="square"/>
+  <rect x="42" y="36" width="7" height="7" fill="#9CC5AA"/>
+</svg>

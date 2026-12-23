@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gumroad 수수료 계산기 — Direct·Discover 실수령액 원화 환산 (2026 기준)</title>
+  <meta name="description" content="Gumroad Direct(10%+$0.50 + 카드 2.9%+$0.30)와 Discover(30%) 수수료를 구분해 실수령액을 달러와 원화(참고 환율 직접 입력)로 계산합니다. 판매가 역산과 원화 환율 직접 수정을 지원하고 입력값은 전송되지 않습니다.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://tlarbqor548-hue.github.io/creator-calc/gumroad-fee/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="셀러 원장 · SELLER LEDGER">
+  <meta property="og:title" content="Gumroad 수수료 계산기 — Direct·Discover 실수령액 원화 환산 (2026 기준)">
+  <meta property="og:description" content="Gumroad Direct(12.9% + $0.80)와 Discover(30%) 수수료를 구분해 달러·원화 실수령액을 계산합니다.">
+  <meta property="og:url" content="https://tlarbqor548-hue.github.io/creator-calc/gumroad-fee/">
+  <meta property="og:image" content="https://tlarbqor548-hue.github.io/creator-calc/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gumroad 수수료 계산기 — Direct·Discover 실수령액">
+  <meta name="twitter:description" content="Gumroad Direct·Discover 수수료를 구분해 달러와 원화 실수령액을 즉시 계산합니다.">
+  <meta name="twitter:image" content="https://tlarbqor548-hue.github.io/creator-calc/assets/og-cover.png">
+  <!-- Google Search Console 소유 확인: Search Console에서 받은 토큰을 content에 넣고 주석을 해제하세요.
+  <meta name="google-site-verification" content="REPLACE_WITH_GSC_VERIFICATION_TOKEN">
+  -->
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Gumroad 수수료 실수령 계산기",
+    "url": "https://tlarbqor548-hue.github.io/creator-calc/gumroad-fee/",
+    "description": "Gumroad Direct(10% + $0.50 + 카드 2.9% + $0.30)와 Discover(30%) 수수료를 구분해 달러 실수령액과 원화 환산액을 계산하는 무료 계산기.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any (Web browser)",
+    "browserRequirements": "JavaScript",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "featureList": [
+      "Gumroad Direct 판매 수수료 계산 (10% + $0.50 + 카드 2.9% + $0.30)",
+      "Gumroad Discover 30% 일괄 수수료 계산",
+      "목표 실수령액에서 판매가 역산",
+      "참고 환율 직접 입력으로 원화 환산"
+    ],
+    "dateModified": "2026-12-23",
+    "publisher": { "@type": "Organization", "name": "셀러 원장 · SELLER LEDGER" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Gumroad 수수료는 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "내 링크로 판매하는 Direct 판매는 플랫폼 수수료 10% + $0.50에 카드 처리 수수료 2.9% + $0.30이 더해져 실질 12.9% + $0.80입니다. Gumroad 마켓에서 발견되어 판매되는 Discover는 결제 처리까지 포함한 30% 일괄 수수료입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "Gumroad Direct와 Discover는 어떻게 다른가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Direct는 내가 공유한 링크(내 사이트, SNS, 뉴스레터)로 이뤄진 판매이고 Discover는 Gumroad.com 마켓 안에서 구매자가 상품을 발견해 구매하는 판매입니다. Direct는 수수료가 낮지만 유입을 직접 만들어야 하고, Discover는 수수료가 높은 대신 마켓 노출을 통해 판매됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "Gumroad 수수료는 30%인가요, 12.9%인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "판매 경로에 따라 다릅니다. Direct 판매는 실질 12.9% + $0.80, Discover 판매는 30%입니다. 계산기에서 판매 경로를 바꿔 두 경우를 각각 확인할 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "월 $20,000 이상 판매하면 Gumroad 수수료가 바뀌나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Gumroad 공식 안내에 따르면 해당 월 유료 판매가 $20,000에 도달하면 그 이후의 새 Direct 판매에 5% + $0.50이 자동 적용됩니다. Discover는 30%를 유지하고 $0.50 고정 수수료도 남습니다. 이 계산기는 기본 요율인 10% + $0.50 기준으로 계산합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "Gumroad 판매 대금을 원화로 받으면 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "달러 판매가에 입력한 참고 환율을 곱해 원화 환산액을 보여줍니다. 기본값은 2026년 12월 23일 한국수출입은행 매매기준율 1,337.60원/$이며 직접 수정할 수 있습니다. 실제 입금액은 환전 시점의 환율과 정산 수수료에 따라 달라질 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "Gumroad 판매세(VAT)나 PayPal 수수료도 계산에 포함되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 계산기는 Gumroad의 판매 수수료와 카드 처리 수수료만 계산합니다. 판매세(VAT·Sales tax)는 수수료와 별도로 처리되며, PayPal로 결제된 판매에는 PayPal 수수료가 별도로 붙습니다." }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "셀러 원장 홈", "item": "https://tlarbqor548-hue.github.io/creator-calc/" },
+      { "@type": "ListItem", "position": 2, "name": "Gumroad 수수료 실수령 계산기", "item": "https://tlarbqor548-hue.github.io/creator-calc/gumroad-fee/" }
+    ]
+  }
+  </script>
+</head>
+<body data-page="gumroad" data-root="../">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <div class="ratebar">
+    <div class="container ratebar__inner">
+      <div class="ratebar__left">
+        <span class="ratebar__dot" aria-hidden="true"></span>
+        <span>공식 요율 기준 · 최근 확인 <time datetime="2026-12-23">2026-12-23</time></span>
+      </div>
+      <div class="ratebar__right">
+        <span class="ratebar__brand">SELLER LEDGER</span>
+        <span aria-hidden="true">/</span>
+        <span>입력값 미전송 · 브라우저 로컬 계산</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../" aria-label="셀러 원장 홈으로">
+        <span class="brand__seal" aria-hidden="true">원</span>
+        <span class="brand__text">
+          <span class="brand__ko">셀러 원장</span>
+          <span class="brand__en">SELLER LEDGER</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="계산기 내비게이션">
+        <a href="../kmong-fee/">크몽 수수료</a>
+        <a href="../gumroad-fee/" aria-current="page">Gumroad 수수료</a>
+        <a href="../side-income-goal/">목표 역산</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="masthead" aria-labelledby="page-title">
+      <div class="container masthead__inner">
+        <div>
+          <div class="eyebrow"><span class="eyebrow__no">NO. 02</span><span>해외 디지털 셀러 · Gumroad fee</span></div>
+          <h1 id="page-title">Gumroad 수수료<br>실수령 계산기<span class="dot">.</span></h1>
+          <p class="lede">Gumroad <strong>Direct 판매</strong>(10% + $0.50 + 카드 처리 2.9% + $0.30)와 <strong>Discover 마켓 판매</strong>(30% 일괄)를 구분해 실수령액을 계산합니다. 달러 판매가를 넣으면 참고 환율로 원화 환산액까지 함께 보여주고, 환율은 직접 고칠 수 있습니다.</p>
+        </div>
+        <aside class="ratecard" aria-label="요율 기준 정보">
+          <div class="ratecard__head"><span>Rate basis</span><span>요율 근거</span></div>
+          <div class="ratecard__row">
+            <span class="ratecard__k">요율 기준</span>
+            <span class="ratecard__v">Gumroad 공식 Help 상시 안내</span>
+          </div>
+          <div class="ratecard__row">
+            <span class="ratecard__k">최근 확인</span>
+            <span class="ratecard__v">2026-12-23</span>
+          </div>
+          <div class="ratecard__row">
+            <span class="ratecard__k">출처</span>
+            <span class="ratecard__v"><a href="https://gumroad.com/help/article/66-gumroads-fees" target="_blank" rel="noopener noreferrer">Gumroad Help 「Gumroad's fees」 ↗</a></span>
+          </div>
+          <div class="ratecard__row">
+            <span class="ratecard__k">환율 참고치</span>
+            <span class="ratecard__v">1,337.60원/$ · 한국수출입은행 매매기준율 (2026-12-23) · 직접 수정 가능</span>
+          </div>
+          <div class="ratecard__foot">
+            <span class="stamp">검산 완료 · VERIFIED 2026-12-23</span>
+            <span class="ratecard__cn">rates v1.0.0</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="calc-wrap" aria-label="Gumroad 수수료 계산기">
+      <div class="container">
+        <div class="calc-grid">
+          <div class="panel">
+            <span class="panel__tag">INPUT · 입력</span>
+            <div class="field">
+              <div class="field__label">
+                <label id="gumroad-price-label" for="gumroad-price">판매가</label>
+                <span class="field__hint">USD · 소수점 둘째 자리까지</span>
+              </div>
+              <div class="amount">
+                <span class="amount__prefix" aria-hidden="true">$</span>
+                <input class="amount__input" id="gumroad-price" name="gumroad-price" type="text" inputmode="decimal" autocomplete="off" value="19" aria-labelledby="gumroad-price-label">
+                <span class="amount__unit">USD</span>
+              </div>
+              <div class="chips" id="gumroad-chips-net" aria-label="빠른 판매가">
+                <button class="chip" type="button" data-set="9">$9</button>
+                <button class="chip" type="button" data-set="19">$19</button>
+                <button class="chip" type="button" data-set="29">$29</button>
+                <button class="chip" type="button" data-set="49">$49</button>
+                <button class="chip" type="button" data-set="100">$100</button>
+              </div>
+              <div class="chips" id="gumroad-chips-inverse" aria-label="빠른 목표 실수령액" hidden>
+                <button class="chip" type="button" data-set="10">$10</button>
+                <button class="chip" type="button" data-set="20">$20</button>
+                <button class="chip" type="button" data-set="50">$50</button>
+                <button class="chip" type="button" data-set="100">$100</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field__label">
+                <span>판매 경로</span>
+                <span class="field__hint">수수료가 다릅니다</span>
+              </div>
+              <div class="seg" id="gumroad-channel" role="group" aria-label="판매 경로">
+                <button class="seg__btn" type="button" data-channel="direct" aria-pressed="true">Direct · 내 링크 판매<small>10%+$0.50 + 2.9%+$0.30</small></button>
+                <button class="seg__btn" type="button" data-channel="discover" aria-pressed="false">Discover · 마켓 판매<small>30% FLAT · 결제 포함</small></button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field__label">
+                <span>계산 모드</span>
+                <span class="field__hint">판매가 ↔ 목표 실수령액</span>
+              </div>
+              <div class="seg" id="gumroad-mode" role="group" aria-label="계산 모드">
+                <button class="seg__btn" type="button" data-mode="net" aria-pressed="true">실수령 계산<small>PRICE → NET</small></button>
+                <button class="seg__btn" type="button" data-mode="inverse" aria-pressed="false">판매가 역산<small>NET → PRICE</small></button>
+              </div>
+            </div>
+
+            <div class="inline-field">
+              <div class="inline-field__label">참고 환율 <small id="gumroad-fx-state">기준 참고 환율 (2026-12-23)</small></div>
+              <div class="inline-field__controls">
+                <input class="fx-input" id="gumroad-fx" name="gumroad-fx" type="text" inputmode="decimal" autocomplete="off" value="1,337.6" aria-label="참고 환율 원달러">
+                <span class="fx-unit">원/$</span>
+                <button class="link-reset" type="button" id="gumroad-fx-reset">기준값</button>
+              </div>
+            </div>
+
+            <p class="fineprint">
+              <svg width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><rect x="1.5" y="6" width="9" height="6.5" stroke="#1B4332" stroke-width="1.3"/><path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6" stroke="#1B4332" stroke-width="1.3"/></svg>
+              <span>입력한 금액과 환율은 이 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다.</span>
+            </p>
+          </div>
+
+          <div class="receipt" aria-label="정산 영수증">
+            <span class="panel__tag panel__tag--forest">RECEIPT · 영수증</span>
+            <div class="receipt__head">
+              <strong>ESTIMATE · 정산 추정</strong>
+              <span>NO. GUMROAD-02 · 기준일 2026-12-23</span>
+            </div>
+            <div class="receipt__hero">
+              <div>
+                <span class="receipt__label" id="gumroad-result-label">실수령액 (예상)</span>
+                <div class="receipt__amount"><span id="gumroad-result-amount">$15.75</span></div>
+                <p class="receipt__sub" id="gumroad-result-sub">원화 참고 ≈ ₩21,066 · 환율 1,337.6원/$</p>
+              </div>
+              <div class="receipt__aside">
+                <span class="rate-badge" id="gumroad-effective">실효 수수료율 17.11%</span>
+              </div>
+            </div>
+            <div class="ledger" id="gumroad-rows">
+              <div class="ledger__row"><div class="ledger__k"><span class="ledger__label">판매가</span></div><span class="ledger__v">$19.00</span></div>
+              <div class="ledger__row"><div class="ledger__k"><span class="ledger__label">Gumroad 플랫폼 수수료 (10%)</span><small>판매가 × 10%</small></div><span class="ledger__v is-neg">−$1.90</span></div>
+              <div class="ledger__row"><div class="ledger__k"><span class="ledger__label">판매당 고정 수수료</span><small>$0.50 per sale</small></div><span class="ledger__v is-neg">−$0.50</span></div>
+              <div class="ledger__row"><div class="ledger__k"><span class="ledger__label">카드 처리 수수료 (2.9%)</span><small>판매가 × 2.9%</small></div><span class="ledger__v is-neg">−$0.55</span></div>
+              <div class="ledger__row"><div class="ledger__k"><span class="ledger__label">카드 처리 고정 수수료</span><small>$0.30 per sale</small></div><span class="ledger__v is-neg">−$0.30</span></div>
+              <div class="ledger__row ledger__row--subtotal"><span class="ledger__label">총 공제</span><span class="ledger__v">−$3.25</span></div>
+              <div class="ledger__row ledger__row--total"><span class="ledger__label">실수령액</span><span class="ledger__v">$15.75</span></div>
+              <div class="ledger__row ledger__row--fx"><div class="ledger__k"><span class="ledger__label">원화 환산 참고</span><small>환율 1,337.6원/$ 적용 · 기준 참고 환율</small></div><span class="ledger__v">₩21,066</span></div>
+            </div>
+            <p class="note-line" id="calc-load-error" hidden>요율 데이터를 불러오지 못했습니다. 새로고침해 주세요.</p>
+            <div class="receipt__foot">
+              <span>달러 센트 단위 반올림 · 내부 계산은 반올림 전 수치로 수행</span>
+              <span>판매세·PayPal 별도</span>
+            </div>
+          </div>
+        </div>
+        <!-- AD SLOT RESERVED (data-ad-slot="gumroad-inline") — 애드센스 코드는 유입 확인 후 삽입. 현재 비어 있음. -->
+        <div class="ad-slot" data-ad-slot="gumroad-inline" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="section" id="formula" aria-labelledby="formula-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__eyebrow">01 — How it works</div>
+            <h2 id="formula-title">Gumroad 수수료 계산 공식</h2>
+          </div>
+          <p class="section__note">Gumroad Help 「Gumroad's fees」 기준. 판매 경로(Direct / Discover)에 따라 수수료 구조가 완전히 다릅니다.</p>
+        </div>
+
+        <div class="formula-grid">
+          <article class="formula">
+            <div class="formula__no">Direct — Step 1 · 플랫폼 수수료</div>
+            <h3>판매가의 10%에 판매당 $0.50</h3>
+            <p>내 링크(내 사이트·SNS·뉴스레터)로 판매되는 Direct 거래에는 Gumroad 플랫폼 수수료 10%와 판매당 고정 $0.50이 붙습니다.</p>
+            <div class="equation">플랫폼 수수료 = 판매가 × <em>10%</em> + <em>$0.50</em></div>
+          </article>
+          <article class="formula">
+            <div class="formula__no">Direct — Step 2 · 카드 처리</div>
+            <h3>카드 처리 2.9% + $0.30이 별도로 붙습니다</h3>
+            <p>Direct 판매의 플랫폼 수수료에는 카드 처리 수수료가 포함되지 않습니다. 신용카드 처리 수수료 2.9% + $0.30이 추가됩니다.</p>
+            <div class="equation">카드 수수료 = 판매가 × <em>2.9%</em> + <em>$0.30</em></div>
+          </article>
+          <article class="formula">
+            <div class="formula__no">Discover — Step 1 · 마켓 수수료</div>
+            <h3>판매가의 30% 일괄 · 결제 처리 포함</h3>
+            <p>Gumroad.com 마켓에서 구매자가 상품을 발견해 결제한 Discover 판매는 결제 처리 비용까지 포함한 30% 일괄 수수료가 적용됩니다. 별도 고정 수수료나 카드 수수료가 없습니다.</p>
+            <div class="equation">Discover 수수료 = 판매가 × <em>30%</em></div>
+          </article>
+          <article class="formula">
+            <div class="formula__no">Result — 실수령액</div>
+            <h3>판매가에서 총 수수료를 공제합니다</h3>
+            <p>Direct는 실질적으로 <strong>12.9% + $0.80</strong>이 됩니다(10% + 2.9% = 12.9%, $0.50 + $0.30 = $0.80). Discover는 판매가의 70%가 실수령액입니다.</p>
+            <div class="equation">Direct = 판매가 − (판매가 × <em>12.9%</em> + <em>$0.80</em>)</div>
+          </article>
+        </div>
+
+        <div class="table-block">
+          <h3 class="subhead">판매 경로별 수수료 구조</h3>
+          <div class="table-wrap">
+            <table class="ledger-table ledger-table--compact">
+              <caption>출처: Gumroad Help 「Gumroad's fees」 (gumroad.com/help/article/66-gumroads-fees, 2026-12-23 확인). Discover 수수료는 결제 처리 비용을 포함합니다.</caption>
+              <thead>
+                <tr><th scope="col">판매 경로</th><th scope="col">플랫폼 수수료</th><th scope="col">고정 수수료</th><th scope="col">카드 처리</th><th scope="col">실질 수수료</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Direct · 내 링크 판매</td><td>10%</td><td>$0.50</td><td>2.9% + $0.30</td><td><strong>12.9% + $0.80</strong></td></tr>
+                <tr><td>Discover · 마켓 판매</td><td>30%</td><td>없음</td><td>결제 처리 포함</td><td><strong>30%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note-line">고볼륨 할인: 해당 월 유료 판매가 $20,000에 도달하면 그 이후의 새 Direct 판매에는 5% + $0.50이 자동 적용됩니다(Discover는 30% 유지, $0.50 고정 수수료 유지). 이 계산기는 기본 요율 10% + $0.50 기준으로 계산합니다.</p>
+          <p class="note-line">판매세(VAT·Sales tax)는 수수료와 별도로 처리되며, PayPal로 결제된 판매에는 PayPal 수수료가 따로 붙습니다. 이 계산기에는 포함되지 않습니다.</p>
+          <p class="note-line">원화 환산은 입력한 참고 환율 기준입니다. 실제 Gumroad 정산·환전 시점의 환율과 송금 수수료에 따라 입금액이 달라질 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="examples" aria-labelledby="examples-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__eyebrow">02 — Verified examples</div>
+            <h2 id="examples-title">판매가별 검산표</h2>
+          </div>
+          <p class="section__note">Node 단위 테스트로 검증한 값입니다. 달러 금액은 센트 단위 반올림입니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <caption>Direct = 10% + $0.50 + 카드 2.9% + $0.30 / Discover = 30% 일괄. 실효 수수료율 = 총 수수료 ÷ 판매가.</caption>
+            <thead>
+              <tr>
+                <th scope="col">판매가 (USD)</th>
+                <th scope="col">Direct 수수료</th>
+                <th scope="col">Direct 실수령</th>
+                <th scope="col">Direct 실효율</th>
+                <th scope="col">Discover 수수료</th>
+                <th scope="col">Discover 실수령</th>
+                <th scope="col">Discover 실효율</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>$9.00</td><td>$1.96</td><td><strong>$7.04</strong></td><td>21.79%</td><td>$2.70</td><td><strong>$6.30</strong></td><td>30.00%</td></tr>
+              <tr><td>$19.00</td><td>$3.25</td><td><strong>$15.75</strong></td><td>17.11%</td><td>$5.70</td><td><strong>$13.30</strong></td><td>30.00%</td></tr>
+              <tr><td>$29.00</td><td>$4.54</td><td><strong>$24.46</strong></td><td>15.66%</td><td>$8.70</td><td><strong>$20.30</strong></td><td>30.00%</td></tr>
+              <tr><td>$49.00</td><td>$7.12</td><td><strong>$41.88</strong></td><td>14.53%</td><td>$14.70</td><td><strong>$34.30</strong></td><td>30.00%</td></tr>
+              <tr><td>$100.00</td><td>$13.70</td><td><strong>$86.30</strong></td><td>13.70%</td><td>$30.00</td><td><strong>$70.00</strong></td><td>30.00%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note-line">역산 검산: 목표 실수령 $20.00 → Direct 판매가 <strong>$23.88</strong>, Discover 판매가 <strong>$28.57</strong>. 목표 실수령 $100.00 → Direct <strong>$115.73</strong>, Discover <strong>$142.85</strong>. 목표를 달성하는 가장 낮은 센트 단위 판매가입니다.</p>
+        <p class="note-line">원화 환산 예시: Direct $19 판매의 실수령 $15.75는 기준 환율 1,337.6원/$로 약 ₩21,066입니다. Discover $19 판매의 실수령 $13.30은 약 ₩17,790입니다.</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT RESERVED (data-ad-slot="gumroad-mid") — 애드센스 코드는 유입 확인 후 삽입. 현재 비어 있음. -->
+    <div class="ad-slot" data-ad-slot="gumroad-mid" aria-hidden="true"></div>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__eyebrow">03 — FAQ</div>
+            <h2 id="faq-title">자주 묻는 질문</h2>
+          </div>
+          <p class="section__note">Gumroad 공식 Help 문서를 기준으로 정리했습니다.</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary><span><span class="faq-q">Q1.</span>Gumroad 수수료는 얼마인가요?</span></summary>
+            <div class="faq__a">
+              <p>내 링크로 판매하는 <strong>Direct</strong>는 플랫폼 수수료 10% + $0.50에 카드 처리 수수료 2.9% + $0.30이 더해져 <strong>실질 12.9% + $0.80</strong>입니다. Gumroad 마켓에서 발견되어 판매되는 <strong>Discover</strong>는 결제 처리까지 포함한 <strong>30% 일괄 수수료</strong>입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span><span class="faq-q">Q2.</span>Gumroad Direct와 Discover는 어떻게 다른가요?</span></summary>
+            <div class="faq__a">
+              <p>Direct는 내가 공유한 링크(내 사이트·SNS·뉴스레터)로 이뤄진 판매이고, Discover는 Gumroad.com 마켓 안에서 구매자가 상품을 발견해 구매하는 판매입니다.</p>
+              <p>Direct는 수수료가 낮지만 유입을 직접 만들어야 하고, Discover는 수수료가 높은 대신 마켓 노출을 통해 판매됩니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span><span class="faq-q">Q3.</span>Gumroad 수수료는 30%인가요, 12.9%인가요?</span></summary>
+            <div class="faq__a">
+              <p>판매 경로에 따라 다릅니다. Direct 판매는 <strong>실질 12.9% + $0.80</strong>, Discover 판매는 <strong>30%</strong>입니다. 계산기에서 판매 경로를 바꿔 두 경우를 각각 확인할 수 있습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span><span class="faq-q">Q4.</span>월 $20,000 이상 판매하면 수수료가 바뀌나요?</span></summary>
+            <div class="faq__a">
+              <p>Gumroad 공식 안내에 따르면 해당 월 유료 판매가 $20,000에 도달하면 그 이후의 새 Direct 판매에 <strong>5% + $0.50</strong>이 자동 적용됩니다. Discover는 30%를 유지하고 $0.50 고정 수수료도 남습니다. 이 계산기는 기본 요율(10% + $0.50) 기준으로 계산합니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span><span class="faq-q">Q5.</span>Gumroad 판매 대금을 원화로 받으면 얼마인가요?</span></summary>
+            <div class="faq__a">
+              <p>달러 판매가에 입력한 참고 환율을 곱해 원화 환산액을 보여줍니다. 기본값은 2026년 12월 23일 한국수출입은행 매매기준율 <strong>1,337.60원/$</strong>이며 직접 수정할 수 있습니다.</p>
+              <p>실제 입금액은 환전 시점의 환율과 정산 수수료에 따라 달라질 수 있습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span><span class="faq-q">Q6.</span>판매세(VAT)나 PayPal 수수료도 계산에 포함되나요?</span></summary>
+            <div class="faq__a">
+              <p>아니요. 이 계산기는 Gumroad의 판매 수수료와 카드 처리 수수료만 계산합니다. 판매세(VAT·Sales tax)는 수수료와 별도로 처리되며, PayPal로 결제된 판매에는 PayPal 수수료가 별도로 붙습니다.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="related" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__eyebrow">04 — Next</div>
+            <h2 id="related-title">다음 계산기</h2>
+          </div>
+          <p class="section__note">해외 판매 단가를 정했다면 국내 크몽 수수료와 월 목표 역산까지 이어서 확인하세요.</p>
+        </div>
+        <div class="related-grid">
+          <a class="related-card" href="../kmong-fee/">
+            <span class="related-card__no">NO. 01 — KMONG</span>
+            <span class="related-card__title">크몽 수수료 계산기</span>
+            <span class="related-card__desc">누진 3구간(16.4%·9.4%·4.4%) + 결제망 3.3% + 부가세 10%로 실수령액과 필요 판매가를 계산합니다.</span>
+            <span class="related-card__arrow">계산하러 가기 →</span>
+          </a>
+          <a class="related-card" href="../side-income-goal/">
+            <span class="related-card__no">NO. 03 — GOAL</span>
+            <span class="related-card__title">부업 목표 역산기</span>
+            <span class="related-card__desc">월 목표 실수령액에서 시작해 크몽·Gumroad별 필요한 판매 건수와 단가를 거꾸로 계산합니다.</span>
+            <span class="related-card__arrow">계산하러 가기 →</span>
+          </a>
+        </div>
+        <p class="note-line related-more">계산기 전체 목록과 요율 스냅샷은 <a href="../">셀러 원장 홈</a>에서 볼 수 있습니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__disclaimer">
+        <span class="tag">DISCLAIMER · 고지</span>
+        <div>
+          <p><strong>본 계산기는 참고용 추정치이며 실제 정산액·세액과 다를 수 있습니다. 특정 수익이나 판매 건수를 보장하지 않습니다.</strong></p>
+          <p>정확한 금액은 각 플랫폼 정산 화면·세무 전문가에게 확인하세요. 모든 계산은 브라우저 안에서만 실행되며 입력값은 외부로 전송되지 않습니다.</p>
+        </div>
+      </div>
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">셀러 원장 · SELLER LEDGER</div>
+          <p class="footer__brand-desc">크몽·Gumroad·직접 판매의 수수료와 부업 목표를 공식 요율 기준으로 계산하는 1인 제작자용 계산기 모음.</p>
+        </div>
+        <div>
+          <h4>Calculators</h4>
+          <ul>
+            <li><a href="../kmong-fee/">크몽 수수료 실수령 계산기</a></li>
+            <li><a href="../gumroad-fee/">Gumroad 수수료 실수령 계산기</a></li>
+            <li><a href="../side-income-goal/">부업 목표 역산기</a></li>
+            <li><a href="../">전체 계산기 홈</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Sources · 요율 출처</h4>
+          <ul>
+            <li><a href="https://kmong.com/support/expert-center/posts/751" target="_blank" rel="noopener noreferrer">크몽 전문가센터 — 판매 수수료 정책 ↗</a></li>
+            <li><a href="https://gumroad.com/help/article/66-gumroads-fees" target="_blank" rel="noopener noreferrer">Gumroad Help — Gumroad's fees ↗</a></li>
+            <li><span>환율 참고치: 한국수출입은행 매매기준율 (2026-12-23)</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 SELLER LEDGER · 셀러 원장</span>
+        <span>요율 기준일 2026-12-23 · rates v1.0.0 · GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/calc-core.js"></script>
+  <script src="../assets/js/ui.js"></script>
+</body>
+</html>

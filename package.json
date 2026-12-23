@@ -1,0 +1,11 @@
+{
+  "name": "creator-calc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "셀러 원장 · SELLER LEDGER — 크몽·Gumroad 수수료 실수령 계산기와 부업 목표 역산기 (정적 사이트)",
+  "scripts": {
+    "test": "node scripts/test-calc.mjs",
+    "serve": "python3 -m http.server 8787"
+  },
+  "license": "UNLICENSED"
+}

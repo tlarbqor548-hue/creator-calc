@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tlarbqor548-hue.github.io/creator-calc/sitemap.xml

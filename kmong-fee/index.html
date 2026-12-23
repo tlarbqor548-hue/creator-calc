@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>크몽 수수료 계산기 — 누진 요율 실수령액·판매가 역산 (2026 기준)</title>
+  <meta name="description" content="크몽 판매 수수료를 2024년 개편 공식 누진 요율(70만 원 이하 16.4%, 200만 원까지 9.4%, 초과 4.4% + 결제망 3.3% + 부가세 10%)로 계산해 실수령액을 보여줍니다. 목표 실수령액으로 판매가 역산도 지원하며 입력값은 전송되지 않습니다.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://tlarbqor548-hue.github.io/creator-calc/kmong-fee/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="셀러 원장 · SELLER LEDGER">
+  <meta property="og:title" content="크몽 수수료 계산기 — 누진 요율 실수령액·판매가 역산 (2026 기준)">
+  <meta property="og:description" content="크몽 누진 3구간(16.4%·9.4%·4.4%) + 결제망 3.3% + 부가세 10%로 실수령액과 필요 판매가를 계산합니다.">
+  <meta property="og:url" content="https://tlarbqor548-hue.github.io/creator-calc/kmong-fee/">
+  <meta property="og:image" content="https://tlarbqor548-hue.github.io/creator-calc/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="크몽 수수료 계산기 — 누진 요율 실수령액·판매가 역산">
+  <meta name="twitter:description" content="크몽 공식 누진 요율 + 결제망 3.3% + 부가세 10%로 실수령액을 즉시 계산합니다.">
+  <meta name="twitter:image" content="https://tlarbqor548-hue.github.io/creator-calc/assets/og-cover.png">
+  <!-- Google Search Console 소유 확인: Search Console에서 받은 토큰을 content에 넣고 주석을 해제하세요.
+  <meta name="google-site-verification" content="REPLACE_WITH_GSC_VERIFICATION_TOKEN">
+  -->
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "크몽 수수료 실수령 계산기",
+    "url": "https://tlarbqor548-hue.github.io/creator-calc/kmong-fee/",
+    "description": "크몽 판매 수수료를 2024년 개편 누진 요율(16.4%·9.4%·4.4%)과 결제망 이용료 3.3%, 부가세 10%로 계산해 실수령액과 필요 판매가를 보여주는 무료 계산기.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any (Web browser)",
+    "browserRequirements": "JavaScript",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "featureList": [
+      "크몽 누진 서비스 이용료 3구간 계산",
+      "결제망 이용료 3.3% 및 부가세 10% 자동 반영",
+      "목표 실수령액에서 판매가 역산",
+      "구간별 수수료 분해표"
+    ],
+    "dateModified": "2026-12-23",
+    "publisher": { "@type": "Organization", "name": "셀러 원장 · SELLER LEDGER" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "크몽 수수료는 21.67%로 계산하면 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 21.67%는 판매가 70만 원 이하 1구간의 실효 수수료율(서비스 이용료 16.4% + 결제망 이용료 3.3% + 부가세 10%)에 해당합니다. 70만 원을 넘는 금액에는 9.4%, 200만 원을 넘는 금액에는 4.4%의 서비스 이용료가 구간별로 적용되는 누진 구조입니다. 예를 들어 350만 원을 판매하면 실효 수수료율은 13.15%입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "크몽에서 350만 원을 판매하면 실수령액은 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "서비스 이용료 303,000원(1구간 114,800원 + 2구간 122,200원 + 3구간 66,000원), 결제망 이용료 115,500원, 부가세 41,850원을 합친 460,350원이 공제되어 실수령액은 3,039,650원입니다. 크몽 공식 공지의 예시와 같은 금액입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "크몽 부가세는 무엇에 붙나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "크몽은 서비스 이용료(A)와 결제망 이용료(B)를 합한 금액의 10%를 부가세로 청구합니다. 판매가 전체의 10%가 아니므로 (A + B) × 10%로 계산해야 합니다. 실제 부가세 신고와 매입세액 공제 여부는 세무 전문가에게 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "목표 실수령액이 있으면 판매가를 얼마로 정해야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "계산기의 '판매가 역산' 모드에서 목표 실수령액을 입력하면 목표를 달성하는 가장 낮은 원 단위 판매가를 계산해 줍니다. 예를 들어 실수령 3,039,650원을 목표로 하면 판매가는 3,500,000원입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "카테고리나 계약에 따라 크몽 수수료가 다른가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "크몽 안내에 따르면 카테고리와 엔터프라이즈 계약에 따라 적용 비율이 달라질 수 있습니다. 이 계산기는 개인 전문가에게 공통 적용되는 기본 요율을 사용합니다. 정확한 정산 금액은 크몽의 판매 관리 > 수익 관리 > 수익금 계산기나 실제 정산 화면에서 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "쿠폰이나 할인을 적용하면 계산이 달라지나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "쿠폰·할인의 비용 부담 주체에 따라 정산 기준이 달라질 수 있어 이 계산기는 정가 판매 기준의 수수료만 계산합니다. 쿠폰 판매나 환불이 있었다면 실제 정산 화면을 기준으로 확인하세요." }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "셀러 원장 홈", "item": "https://tlarbqor548-hue.github.io/creator-calc/" },
+      { "@type": "ListItem", "position": 2, "name": "크몽 수수료 실수령 계산기", "item": "https://tlarbqor548-hue.github.io/creator-calc/kmong-fee/" }
+    ]
+  }
+  </script>
+</head>
+<body data-page="kmong" data-root="../">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <div class="ratebar">
+    <div class="container ratebar__inner">
+      <div class="ratebar__left">
+        <span class="ratebar__dot" aria-hidden="true"></span>
+        <span>공식 요율 기준 · 최근 확인 <time datetime="2026-12-23">2026-12-23</time></span>
+      </div>
+      <div class="ratebar__right">
+        <span class="ratebar__brand">SELLER LEDGER</span>
+        <span aria-hidden="true">/</span>
+        <span>입력값 미전송 · 브라우저 로컬 계산</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../" aria-label="셀러 원장 홈으로">
+        <span class="brand__seal" aria-hidden="true">원</span>
+        <span class="brand__text">
+          <span class="brand__ko">셀러 원장</span>
+          <span class="brand__en">SELLER LEDGER</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="계산기 내비게이션">
+        <a href="../kmong-fee/" aria-current="page">크몽 수수료</a>
+        <a href="../gumroad-fee/">Gumroad 수수료</a>
+        <a href="../side-income-goal/">목표 역산</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="masthead" aria-labelledby="page-title">
+      <div class="container masthead__inner">
+        <div>
+          <div class="eyebrow"><span class="eyebrow__no">NO. 01</span><span>국내 디지털 셀러 · Kmong fee</span></div>
+          <h1 id="page-title">크몽 수수료<br>실수령 계산기<span class="dot">.</span></h1>
+          <p class="lede">판매가를 넣으면 <strong>2024년 7월 개편된 크몽의 누진 서비스 이용료</strong>(16.4% → 9.4% → 4.4%)에 결제망 이용료 3.3%와 부가세 10%를 더해 실제 손에 남는 금액을 영수증처럼 보여줍니다. 목표 실수령액에서 판매가를 거꾸로 계산할 수도 있습니다.</p>
+        </div>
+        <aside class="ratecard" aria-label="요율 기준 정보">
+          <div class="ratecard__head"><span>Rate basis</span><span>요율 근거</span></div>
+          <div class="ratecard__row">
+            <span class="ratecard__k">요율 기준일</span>
+            <span class="ratecard__v">2024-07-01 개편 요율</span>
+          </div>
+          <div class="ratecard__row">
+            <span class="ratecard__k">최근 확인</span>
+            <span class="ratecard__v">2026-12-23</span>
+          </div>
+          <div class="ratecard__row">
+            <span class="ratecard__k">출처</span>
+            <span class="ratecard__v"><a href="https://kmong.com/support/expert-center/posts/751" target="_blank" rel="noopener noreferrer">크몽 전문가센터 「판매 수수료 정책」 ↗</a></span>
+          </div>
+          <div class="ratecard__row">
+            <span class="ratecard__k">적용 범위</span>
+            <span class="ratecard__v">일반 개인 전문가 공통 요율 · 카테고리·엔터프라이즈 계약에 따라 다를 수 있음</span>
+          </div>
+          <div class="ratecard__foot">
+            <span class="stamp">검산 완료 · VERIFIED 2026-12-23</span>
+            <span class="ratecard__cn">rates v1.0.0</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="calc-wrap" aria-label="크몽 수수료 계산기">
+      <div class="container">
+        <div class="calc-grid">
+          <div class="panel">
+            <span class="panel__tag">INPUT · 입력</span>
+            <div class="field">
+              <div class="field__label">
+                <label id="kmong-amount-label" for="kmong-amount">판매가</label>
+                <span class="field__hint">원 단위 · 숫자만 입력</span>
+              </div>
+              <div class="amount">
+                <input class="amount__input" id="kmong-amount" name="kmong-amount" type="text" inputmode="numeric" autocomplete="off" value="39,000" aria-labelledby="kmong-amount-label">
+                <span class="amount__unit" id="kmong-amount-unit">원</span>
+              </div>
+              <div class="chips" id="kmong-chips-net" aria-label="빠른 판매가">
+                <button class="chip" type="button" data-set="19000">19,000</button>
+                <button class="chip" type="button" data-set="39000">39,000</button>
+                <button class="chip" type="button" data-set="99000">99,000</button>
+                <button class="chip" type="button" data-set="700000">70만</button>
+                <button class="chip" type="button" data-set="3500000">350만</button>
+                <button class="chip" type="button" data-set="5000000">500만</button>
+              </div>
+              <div class="chips" id="kmong-chips-inverse" aria-label="빠른 목표 실수령액" hidden>
+                <button class="chip" type="button" data-set="500000">50만</button>
+                <button class="chip" type="button" data-set="1000000">100만</button>
+                <button class="chip" type="button" data-set="2000000">200만</button>
+                <button class="chip" type="button" data-set="3000000">300만</button>
+                <button class="chip" type="button" data-set="5000000">500만</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field__label">
+                <span>계산 모드</span>
+                <span class="field__hint">판매가 ↔ 목표 실수령액</span>
+              </div>
+              <div class="seg" id="kmong-mode" role="group" aria-label="계산 모드">
+                <button class="seg__btn" type="button" data-mode="net" aria-pressed="true">실수령 계산<small>PRICE → NET</small></button>
+                <button class="seg__btn" type="button" data-mode="inverse" aria-pressed="false">판매가 역산<small>NET → PRICE</small></button>
+              </div>
+            </div>
+            <p class="fineprint">
+              <svg width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><rect x="1.5" y="6" width="9" height="6.5" stroke="#1B4332" stroke-width="1.3"/><path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6" stroke="#1B4332" stroke-width="1.3"/></svg>
+              <span>입력한 금액은 이 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다.</span>
+            </p>
+          </div>
+
+          <div class="receipt" aria-label="정산 영수증">
+            <span class="panel__tag panel__tag--forest">RECEIPT · 영수증</span>
+            <div class="receipt__head">
+              <strong>ESTIMATE · 정산 추정</strong>
+              <span>NO. KMONG-01 · 기준일 2026-12-23</span>
+            </div>
+            <div class="receipt__hero">
+              <div>
+                <span class="receipt__label" id="kmong-result-label">실수령액 (예상)</span>
+                <div class="receipt__amount"><span id="kmong-result-amount">30,549</span><small id="kmong-result-unit">원</small></div>
+                <p class="receipt__sub" id="kmong-result-sub">판매가 39,000원 기준 · 총 공제 8,451원</p>
+              </div>
+              <div class="receipt__aside">
+                <span class="rate-badge" id="kmong-effective">실효 수수료율 21.67%</span>
+              </div>
+            </div>
+            <div class="ledger" id="kmong-rows">
+              <div class="ledger__row"><div class="ledger__k"><span class="ledger__label">판매가</span></div><span class="ledger__v">39,000원</span></div>
+              <div class="ledger__row"><div class="ledger__k"><span class="ledger__label">서비스 이용료 <b>(A)</b></span><small>누진 3구간 합산</small></div><span class="ledger__v is-neg">−6,396원</span></div>
+              <div class="ledger__row ledger__row--sub"><span class="ledger__label">1구간 · 39,000원 × 16.4%</span><span class="ledger__v">−6,396원</span></div>
+              <div class="ledger__row"><div class="ledger__k"><span class="ledger__label">결제망 이용료 <b>(B)</b></span><small>판매가 × 3.3%</small></div><span class="ledger__v is-neg">−1,287원</span></div>
+              <div class="ledger__row"><div class="ledger__k"><span class="ledger__label">부가가치세 <b>(C)</b></span><small>(A + B) × 10%</small></div><span class="ledger__v is-neg">−768원</span></div>
+              <div class="ledger__row ledger__row--subtotal"><span class="ledger__label">총 공제 (A + B + C)</span><span class="ledger__v">−8,451원</span></div>
+              <div class="ledger__row ledger__row--total"><span class="ledger__label">실수령액</span><span class="ledger__v">30,549원</span></div>
+            </div>
+            <p class="note-line" id="calc-load-error" hidden>요율 데이터를 불러오지 못했습니다. 새로고침해 주세요.</p>
+            <div class="receipt__foot">
+              <span>원 단위 반올림 · 내부 계산은 반올림 전 수치로 수행</span>
+              <span>세금·쿠폰·카테고리 별도</span>
+            </div>
+          </div>
+        </div>
+        <!-- AD SLOT RESERVED (data-ad-slot="kmong-inline") — 애드센스 코드는 유입 확인 후 삽입. 현재 비어 있음. -->
+        <div class="ad-slot" data-ad-slot="kmong-inline" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="section" id="formula" aria-labelledby="formula-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__eyebrow">01 — How it works</div>
+            <h2 id="formula-title">크몽 수수료 계산 공식</h2>
+          </div>
+          <p class="section__note">2024년 7월 1일 개편 요율. 판매가에서 서비스 이용료(A), 결제망 이용료(B), 부가세(C)를 차례로 공제합니다.</p>
+        </div>
+
+        <div class="formula-grid">
+          <article class="formula">
+            <div class="formula__no">Step A — 서비스 이용료 (누진)</div>
+            <h3>금액을 구간별로 나눠 각각의 요율을 곱합니다</h3>
+            <p>전체 판매가에 한 요율을 매기는 방식이 아닙니다. 1구간(1~700,000원) 16.4%, 2구간(700,001~2,000,000원) 9.4%, 3구간(2,000,001원 이상) 4.4%를 각 구간에 해당하는 금액에만 적용해 합산합니다.</p>
+            <div class="equation">A = 700,000 × <em>16.4%</em> + 최대 1,300,000 × <em>9.4%</em> + 200만 초과분 × <em>4.4%</em></div>
+          </article>
+          <article class="formula">
+            <div class="formula__no">Step B — 결제망 이용료</div>
+            <h3>판매가의 3.3%를 고정 적용합니다</h3>
+            <p>결제망 이용료는 판매가 전체에 3.3%를 곱해 계산합니다. 누진 구간과 관계없이 모든 판매가에 동일하게 적용됩니다.</p>
+            <div class="equation">B = 판매가 × <em>3.3%</em></div>
+          </article>
+          <article class="formula">
+            <div class="formula__no">Step C — 부가가치세</div>
+            <h3>(서비스 이용료 + 결제망 이용료)의 10%</h3>
+            <p>부가세는 판매가 전체가 아니라 (A + B)에 10%를 붙입니다. 크몽 공지 예시에서도 부가세는 (a)+(b)에 대한 10%로 안내하고 있습니다.</p>
+            <div class="equation">C = (A + B) × <em>10%</em></div>
+          </article>
+          <article class="formula">
+            <div class="formula__no">Result — 실수령액</div>
+            <h3>판매가에서 세 항목의 합계를 공제합니다</h3>
+            <p>표시 금액은 원 단위 반올림입니다. 실제 정산에서는 카테고리·계약·쿠폰 부담에 따라 요율이 달라질 수 있으므로 정산 화면을 기준으로 확인하세요.</p>
+            <div class="equation">실수령액 = 판매가 − (A + B + C)</div>
+          </article>
+        </div>
+
+        <div class="table-block">
+          <h3 class="subhead">구간별 서비스 이용료 (2024-07-01 개편)</h3>
+          <div class="table-wrap">
+            <table class="ledger-table ledger-table--compact">
+              <caption>출처: 크몽 전문가센터 「판매 수수료 정책」 (kmong.com/support/expert-center/posts/751, 2024-08-20 공지). 서비스 이용료는 판매 금액을 구간별로 나눠 각 구간의 요율을 적용한 뒤 합산합니다.</caption>
+              <thead>
+                <tr><th scope="col">구간</th><th scope="col">적용 금액</th><th scope="col">서비스 이용료</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1구간</td><td>1원 ~ 700,000원</td><td><strong>16.4%</strong></td></tr>
+                <tr><td>2구간</td><td>700,001원 ~ 2,000,000원</td><td><strong>9.4%</strong></td></tr>
+                <tr><td>3구간</td><td>2,000,001원 이상</td><td><strong>4.4%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="examples" aria-labelledby="examples-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__eyebrow">02 — Verified examples</div>
+            <h2 id="examples-title">공식 예시 검산</h2>
+          </div>
+          <p class="section__note">Node 단위 테스트로 검증한 값입니다. 3,500,000원은 크몽 공식 공지의 예시와 정확히 일치합니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <caption>표시 금액은 원 단위 반올림이며, 내부 계산은 반올림 전 수치로 수행합니다. 실효 수수료율 = 총 공제 ÷ 판매가.</caption>
+            <thead>
+              <tr>
+                <th scope="col">판매가</th>
+                <th scope="col">서비스 이용료 A</th>
+                <th scope="col">결제망 B (3.3%)</th>
+                <th scope="col">부가세 C (10%)</th>
+                <th scope="col">총 공제</th>
+                <th scope="col">실수령액</th>
+                <th scope="col">실효 수수료율</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>19,000원 <small>(1구간)</small></td><td>3,116원</td><td>627원</td><td>374원</td><td>4,117원</td><td><strong>14,883원</strong></td><td>21.67%</td></tr>
+              <tr><td>39,000원 <small>(1구간)</small></td><td>6,396원</td><td>1,287원</td><td>768원</td><td>8,451원</td><td><strong>30,549원</strong></td><td>21.67%</td></tr>
+              <tr><td>700,000원 <small>(1구간 경계)</small></td><td>114,800원</td><td>23,100원</td><td>13,790원</td><td>151,690원</td><td><strong>548,310원</strong></td><td>21.67%</td></tr>
+              <tr><td>700,001원 <small>(2구간 시작)</small></td><td>114,800원</td><td>23,100원</td><td>13,790원</td><td>151,690원</td><td><strong>548,311원</strong></td><td>21.67%</td></tr>
+              <tr><td>2,000,000원 <small>(2구간 경계)</small></td><td>237,000원</td><td>66,000원</td><td>30,300원</td><td>333,300원</td><td><strong>1,666,700원</strong></td><td>16.67%</td></tr>
+              <tr><td>2,000,001원 <small>(3구간 시작)</small></td><td>237,000원</td><td>66,000원</td><td>30,300원</td><td>333,300원</td><td><strong>1,666,701원</strong></td><td>16.66%</td></tr>
+              <tr><td>3,500,000원 <small>(공식 예시 1)</small></td><td>303,000원</td><td>115,500원</td><td>41,850원</td><td>460,350원</td><td><strong>3,039,650원</strong></td><td>13.15%</td></tr>
+              <tr><td>5,000,000원 <small>(공식 예시 2)</small></td><td>369,000원</td><td>165,000원</td><td>53,400원</td><td>587,400원</td><td><strong>4,412,600원</strong></td><td>11.75%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note-line">3,500,000원 검산: 서비스 이용료 = 1구간 700,000 × 16.4% (114,800원) + 2구간 1,300,000 × 9.4% (122,200원) + 3구간 1,500,000 × 4.4% (66,000원) = 303,000원. 결제망 115,500원, 부가세 41,850원을 더하면 총 공제 460,350원, 실수령액 3,039,650원입니다.</p>
+        <p class="note-line">경계값 검산: 700,000원까지는 16.4%만 적용되고, 700,001원부터 1원 초과분에 9.4%가 붙어 실수령액이 548,310원 → 548,311원으로 1원 늘어납니다. 2,000,000원과 2,000,001원 사이에서도 같은 방식으로 1원 차이가 납니다.</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT RESERVED (data-ad-slot="kmong-mid") — 애드센스 코드는 유입 확인 후 삽입. 현재 비어 있음. -->
+    <div class="ad-slot" data-ad-slot="kmong-mid" aria-hidden="true"></div>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__eyebrow">03 — FAQ</div>
+            <h2 id="faq-title">자주 묻는 질문</h2>
+          </div>
+          <p class="section__note">크몽 공식 공지와 2024-07-01 개편 요율을 기준으로 정리했습니다.</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary><span><span class="faq-q">Q1.</span>크몽 수수료는 21.67%로 계산하면 되나요?</span></summary>
+            <div class="faq__a">
+              <p>아닙니다. <strong>21.67%는 판매가 70만 원 이하 1구간의 실효 수수료율</strong>(서비스 이용료 16.4% + 결제망 이용료 3.3% + 부가세 10%)에 해당합니다. 70만 원을 넘는 금액에는 9.4%, 200만 원을 넘는 금액에는 4.4%의 서비스 이용료가 구간별로 적용되는 누진 구조입니다.</p>
+              <p>예를 들어 350만 원을 판매하면 실효 수수료율은 13.15%까지 낮아집니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span><span class="faq-q">Q2.</span>크몽에서 350만 원을 판매하면 실수령액은 얼마인가요?</span></summary>
+            <div class="faq__a">
+              <p>서비스 이용료 303,000원(1구간 114,800원 + 2구간 122,200원 + 3구간 66,000원), 결제망 이용료 115,500원, 부가세 41,850원을 합친 <strong>460,350원</strong>이 공제되어 실수령액은 <strong>3,039,650원</strong>입니다. 크몽 공식 공지의 예시와 같은 금액입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span><span class="faq-q">Q3.</span>크몽 부가세는 무엇에 붙나요?</span></summary>
+            <div class="faq__a">
+              <p>크몽은 <strong>서비스 이용료(A)와 결제망 이용료(B)를 합한 금액의 10%</strong>를 부가세로 청구합니다. 판매가 전체의 10%가 아니므로 계산할 때 (A + B) × 10%로 반영해야 합니다.</p>
+              <p>이 계산기의 세액은 플랫폼에서 공제되는 금액 기준이며, 실제 부가세 신고와 매입세액 공제 여부는 세무 전문가에게 확인하세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span><span class="faq-q">Q4.</span>목표 실수령액이 있으면 판매가를 얼마로 정해야 하나요?</span></summary>
+            <div class="faq__a">
+              <p>계산기 상단의 <strong>‘판매가 역산’ 모드</strong>에서 목표 실수령액을 입력하세요. 목표를 달성하는 가장 낮은 원 단위 판매가를 계산해 보여줍니다. 예를 들어 실수령 3,039,650원을 목표로 하면 판매가는 3,500,000원입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span><span class="faq-q">Q5.</span>카테고리나 계약에 따라 크몽 수수료가 다른가요?</span></summary>
+            <div class="faq__a">
+              <p>크몽 안내에 따르면 「카테고리와 엔터프라이즈 계약에 따라 적용 비율이 달라질 수 있습니다」. 이 계산기는 개인 전문가에게 공통 적용되는 기본 요율을 사용합니다. 정확한 정산 금액은 크몽의 <strong>[판매 관리 &gt; 수익 관리 &gt; 수익금 계산기]</strong>나 실제 정산 화면에서 확인하세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span><span class="faq-q">Q6.</span>쿠폰이나 할인을 적용하면 계산이 달라지나요?</span></summary>
+            <div class="faq__a">
+              <p>쿠폰·할인의 비용 부담 주체에 따라 정산 기준이 달라질 수 있어 이 계산기는 <strong>정가 판매 기준</strong>의 수수료만 계산합니다. 쿠폰 판매나 환불이 있었다면 실제 정산 화면을 기준으로 확인하세요.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="related" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__eyebrow">04 — Next</div>
+            <h2 id="related-title">다음 계산기</h2>
+          </div>
+          <p class="section__note">크몽 판매가를 정했다면, 목표 역산과 해외 판매 수수료까지 이어서 확인하세요.</p>
+        </div>
+        <div class="related-grid">
+          <a class="related-card" href="../side-income-goal/">
+            <span class="related-card__no">NO. 03 — GOAL</span>
+            <span class="related-card__title">부업 목표 역산기</span>
+            <span class="related-card__desc">월 목표 실수령액에서 시작해 건당 순수익과 필요한 판매 건수·단가를 거꾸로 계산합니다.</span>
+            <span class="related-card__arrow">계산하러 가기 →</span>
+          </a>
+          <a class="related-card" href="../gumroad-fee/">
+            <span class="related-card__no">NO. 02 — GUMROAD</span>
+            <span class="related-card__title">Gumroad 수수료 계산기</span>
+            <span class="related-card__desc">Direct(12.9% + $0.80)와 Discover(30%)를 구분해 달러·원화 실수령액을 계산합니다.</span>
+            <span class="related-card__arrow">계산하러 가기 →</span>
+          </a>
+        </div>
+        <p class="note-line related-more">계산기 전체 목록과 요율 스냅샷은 <a href="../">셀러 원장 홈</a>에서 볼 수 있습니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__disclaimer">
+        <span class="tag">DISCLAIMER · 고지</span>
+        <div>
+          <p><strong>본 계산기는 참고용 추정치이며 실제 정산액·세액과 다를 수 있습니다. 특정 수익이나 판매 건수를 보장하지 않습니다.</strong></p>
+          <p>정확한 금액은 각 플랫폼 정산 화면·세무 전문가에게 확인하세요. 모든 계산은 브라우저 안에서만 실행되며 입력값은 외부로 전송되지 않습니다.</p>
+        </div>
+      </div>
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">셀러 원장 · SELLER LEDGER</div>
+          <p class="footer__brand-desc">크몽·Gumroad·직접 판매의 수수료와 부업 목표를 공식 요율 기준으로 계산하는 1인 제작자용 계산기 모음.</p>
+        </div>
+        <div>
+          <h4>Calculators</h4>
+          <ul>
+            <li><a href="../kmong-fee/">크몽 수수료 실수령 계산기</a></li>
+            <li><a href="../gumroad-fee/">Gumroad 수수료 실수령 계산기</a></li>
+            <li><a href="../side-income-goal/">부업 목표 역산기</a></li>
+            <li><a href="../">전체 계산기 홈</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Sources · 요율 출처</h4>
+          <ul>
+            <li><a href="https://kmong.com/support/expert-center/posts/751" target="_blank" rel="noopener noreferrer">크몽 전문가센터 — 판매 수수료 정책 ↗</a></li>
+            <li><a href="https://gumroad.com/help/article/66-gumroads-fees" target="_blank" rel="noopener noreferrer">Gumroad Help — Gumroad's fees ↗</a></li>
+            <li><span>환율 참고치: 한국수출입은행 매매기준율 (2026-12-23)</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 SELLER LEDGER · 셀러 원장</span>
+        <span>요율 기준일 2026-12-23 · rates v1.0.0 · GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/calc-core.js"></script>
+  <script src="../assets/js/ui.js"></script>
+</body>
+</html>
